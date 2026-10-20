@@ -18,10 +18,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # nav2_bringup's bringup_launch.py deliberately does NOT include RViz
 # (unlike turtlebot3_navigation2's wrapper, which bundles both together).
-# Launch it separately here, in the background, using nav2's own default
-# view so you get the map/costmap/planner visualization to actually set
-# 2D Pose Estimate and 2D Goal Pose with.
-ros2 launch nav2_bringup rviz_launch.py &
+# Launch it separately here, in the background, using OUR saved view
+# (nav2_view.rviz, next to this script): map, both costmaps, LIDAR scan,
+# OAK-D point cloud (/oak/points, Best Effort QoS), planner paths, and the
+# 2D Pose Estimate / Nav2 Goal tools. Edit the view in RViz and use
+# File -> Save Config to keep changes - they are written back to that file.
+ros2 launch nav2_bringup rviz_launch.py rviz_config:=$SCRIPT_DIR/nav2_view.rviz &
 RVIZ_PID=$!
 
 ros2 launch nav2_bringup bringup_launch.py \
