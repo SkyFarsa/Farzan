@@ -90,17 +90,21 @@ def generate_launch_description():
     # pointcloud.launch.py loads the lighter PointCloudXyziNode instead, which
     # gets its intensity channel from the right camera already used for
     # stereo depth, so no RGB stream is needed at all (see oakd_params.yaml).
-    oakd_camera = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            PathJoinSubstitution(
-                [FindPackageShare('depthai_ros_driver'), 'launch', 'pointcloud.launch.py']
-            )
-        ),
-        launch_arguments={
-            'camera_model': 'OAK-D-LITE',
-            'params_file': oakd_params_file,
-        }.items()
-    )
+
+
+    #oakd_camera = IncludeLaunchDescription(
+    #    PythonLaunchDescriptionSource(
+    #        PathJoinSubstitution(
+    #            [FindPackageShare('depthai_ros_driver'), 'launch', 'pointcloud.launch.py']
+    #        )
+    #    ),
+    #    launch_arguments={
+    #        'camera_model': 'OAK-D-LITE',
+    #        'params_file': oakd_params_file,
+    #    }.items()
+    #)
+
+
 
     # SLAM Toolbox (still commented — runs on remote PC per your setup)
     # slam_toolbox_node = Node(
@@ -134,7 +138,7 @@ def generate_launch_description():
         robot_state_publisher,
         serial_odom_node,
         imu_driver,
-        oakd_camera,
+        #oakd_camera,
         # slam_toolbox_node,
         # nav2_bringup,
     ])
